@@ -97,10 +97,11 @@ function Byline({
       >
         <img className={avatar} src={authors[signedAs].avatar} alt="" />
         {author.name}
-      </ProfileButton>
+      </ProfileButton>{" "}
+      {/* Flex drops these spaces; they keep the pills apart in copied text and Markdown. */}
       <time className={pill} dateTime={publishedAt}>
         {formatDate(publishedAt, locale)}
-      </time>
+      </time>{" "}
       {updatedAt && (
         <span className={pill}>
           <T>

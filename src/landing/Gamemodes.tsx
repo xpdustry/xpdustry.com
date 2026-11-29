@@ -77,7 +77,7 @@ function Mode({
         address: hostname
       })}
       cover={{
-        "aria-labelledby": `${ids}name ${ids}line ${ids}action`,
+        "aria-labelledby": `${ids}name ${ids}line ${ids}address ${ids}action`,
         title: gt("Copy {address}", { address: hostname }),
         disabled: !hostname,
         onClick: press
@@ -99,6 +99,9 @@ function Mode({
           >
             <Players server={server} />
           </Roll>
+          <span id={`${ids}address`} className="sr-only">
+            {hostname}
+          </span>
           <span id={`${ids}action`} hidden>
             <T>. Copy the server address</T>
           </span>

@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { isBuiltin } from "node:module";
+import { init, parse } from "es-module-lexer";
 import { expect, test } from "vitest";
 
 const root = new URL("../../", import.meta.url);
@@ -19,9 +20,6 @@ test("the production server imports no file from outside the folder the image sh
   }
 });
 
-const TOP_LEVEL_IMPORT =
-  /^(?:import|export)\b(?:[^;"']*?\bfrom)?\s*["']([^"'./][^"']*)["']|\bimport\(\s*["']([^"'./][^"']*)["']\s*\)/gm;
-
 const packageOf = (specifier: string) =>
   specifier
     .split("/")
@@ -35,11 +33,14 @@ test("the production server imports only what the image installs: runtime depend
   const bundle = (await readdir(new URL("dist/server/", root), { recursive: true }))
     .filter((file) => file.endsWith(".js"))
     .map((file) => `dist/server/${file}`);
+  await init;
   const packages = new Set<string>();
   for (const source of [...bundle, ...(await serverFiles())]) {
-    for (const [, statement, dynamic] of (await read(source)).matchAll(TOP_LEVEL_IMPORT)) {
-      const specifier = (statement ?? dynamic)!;
-      if (!isBuiltin(specifier)) packages.add(packageOf(specifier));
+    const [imports] = parse(await read(source), source);
+    for (const { n: specifier } of imports) {
+      if (specifier && !specifier.startsWith(".") && !isBuiltin(specifier)) {
+        packages.add(packageOf(specifier));
+      }
     }
   }
   expect(packages.size).toBeGreaterThan(0);

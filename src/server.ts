@@ -1,6 +1,7 @@
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 import { pathLocale, withoutLocale } from "#app/i18n/localePath";
 import { DEFAULT_LOCALE } from "#app/i18n/locales";
+import { advertiseMarkdown, discoverability, hasMarkdown } from "#app/seo/server/discoverability";
 import { requestRedirect } from "#app/seo/server/redirects";
 import { PAINTER } from "#app/shell/painter";
 import { withHeadScript } from "#app/shell/server/headScript";
@@ -102,7 +103,13 @@ export default createServerEntry({
   async fetch(request, opts) {
     const early = requestRedirect(request) ?? unknownServerFunction(request);
     if (early) return early;
-    const response = await serverFor(new URL(request.url).pathname)(request, opts);
-    return withHeadScript(response, PAINTER);
+    const { pathname } = new URL(request.url);
+    const markdown = await discoverability(request, pathname, (page) => handler.fetch(page, opts));
+    if (markdown) return markdown;
+    const response = await serverFor(pathname)(request, opts);
+    const html = hasMarkdown(pathname)
+      ? withHeaders(response, (headers) => advertiseMarkdown(pathname, response, headers))
+      : response;
+    return withHeadScript(html, PAINTER);
   }
 });

@@ -3,7 +3,7 @@ import { getLocale, getMessages, T, useGT, useMessages, useLocale } from "gt-tan
 import { posts, translated } from "#app/blog/content/registry";
 import { LeadPost } from "#app/blog/LeadPost";
 import { PostTile } from "#app/blog/PostTile";
-import { BLOG_DESCRIPTION, BLOG_TITLE } from "#app/blog/titles";
+import { BLOG_DESCRIPTION, BLOG_TITLE_FULL } from "#app/blog/titles";
 import { blogCard, seo } from "#app/seo/meta";
 import { DiscordCard } from "#app/status/DiscordCard";
 import { PATCHES } from "#app/textures/cards";
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/blog/")({
     const m = await getMessages();
     return seo({
       locale: getLocale(),
-      title: m(BLOG_TITLE),
+      title: m(BLOG_TITLE_FULL),
       withoutSiteName: true,
       description: m(BLOG_DESCRIPTION),
       path: "/blog",
