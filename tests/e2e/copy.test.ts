@@ -139,7 +139,8 @@ for (const [refusal, refuse] of Object.entries(REFUSALS)) {
       await expect(card.getByRole("status")).toHaveText(
         `Could not copy. The address is ${SURVIVAL}.`
       );
-      await expect(card.getByText(SURVIVAL, { exact: true })).toBeVisible();
+      const shown = card.getByText(SURVIVAL, { exact: true }).and(page.locator(":not(.sr-only)"));
+      await expect(shown).toBeVisible();
     });
 
     test("is handed the hub's address selected in the pill, even on the narrowest phone", async ({

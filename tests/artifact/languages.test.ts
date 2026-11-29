@@ -46,6 +46,8 @@ test.for([
     expect(response.headers.get("location")).toBe(destination);
     expect(response.headers.get("cache-control")).toBe("private, no-cache");
     expect(response.headers.get("vary")).toMatch(/accept-language.*cookie/i);
+    // A Markdown request for the same URL is answered in place instead.
+    expect(response.headers.get("vary")).toMatch(/\baccept\b(?!-)/i);
   }
 );
 

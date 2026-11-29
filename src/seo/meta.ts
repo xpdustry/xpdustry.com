@@ -1,4 +1,4 @@
-import { BLOG_TITLE } from "#app/blog/titles";
+import { BLOG_TITLE_FULL } from "#app/blog/titles";
 import { SITE } from "#app/brand/site";
 import { withLocale } from "#app/i18n/localePath";
 import { DEFAULT_LOCALE, LOCALES, localeInfo } from "#app/i18n/locales";
@@ -18,7 +18,7 @@ export function siteCard(m: Translate): PageImage {
 }
 
 export function blogCard(m: Translate): PageImage {
-  return { url: "/og/blog.png", alt: m(BLOG_TITLE) };
+  return { url: "/og/blog.png", alt: m(BLOG_TITLE_FULL) };
 }
 
 export function postCard(slug: string, title: string): PageImage {
