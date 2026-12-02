@@ -279,8 +279,8 @@ importers:
         specifier: ^4.14.1
         version: 4.14.1
       clipper2-ts:
-        specifier: 2.0.1-19
-        version: 2.0.1-19
+        specifier: 2.0.1
+        version: 2.0.1
       es-module-lexer:
         specifier: ^2.3.2
         version: 2.3.2
@@ -1980,8 +1980,8 @@ packages:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
     engines: {node: '>= 20.19.0'}
 
-  clipper2-ts@2.0.1-19:
-    resolution: {integrity: sha512-hBdoBBda/a/iLdpDckbDjEGAq5GRhHTRAv/Ys9f2oTBuixRy9uLZukG8pO5txtbf9wZTpBD3KFHuoLrEkI3r7g==}
+  clipper2-ts@2.0.1:
+    resolution: {integrity: sha512-raIgNMpYN/PFYk/T9iRzaG99rf5nlXBWL1FyAdR3wjEYSzJy+pPfolLH5bCdRqCFQqn/eYUsF1jb3cQEMxmWGw==}
     engines: {node: '>=14.0.0'}
 
   collapse-white-space@2.1.0:
@@ -4750,7 +4750,7 @@ snapshots:
     dependencies:
       readdirp: 5.1.1
 
-  clipper2-ts@2.0.1-19: {}
+  clipper2-ts@2.0.1: {}
 
   collapse-white-space@2.1.0: {}
 
