@@ -189,7 +189,7 @@ importers:
         version: 8.0.0
       gt-react:
         specifier: ^11.4.20
-        version: 11.4.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 11.4.26(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       gt-tanstack-start:
         specifier: ^11.4.20
         version: 11.4.20(@tanstack/react-start@1.169.5(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.19)(vite-plugin-solid@3.0.0-next.27(@babel/core@7.29.7)(@solidjs/web@2.0.0-rc.21(solid-js@2.0.0-rc.21))(solid-js@2.0.0-rc.21)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -725,6 +725,12 @@ packages:
   '@generaltranslation/api@0.6.0':
     resolution: {integrity: sha512-6wO2caNXTWhf3EJrlQUFIiBMR9usQvP4uiQ/u5XwdeR6kcIcH3H/qrC9JglU0Ha3fkOzFGsCcxKBbKuRHZuLGw==}
 
+  '@generaltranslation/api@0.6.1':
+    resolution: {integrity: sha512-yDSrgc5nzA4i/SoXPY/QFDhCPJhDCG4J+hTIxyPxaQnnIG6J882rBwAIH0JG93T8EAwtLf8RuYN6ba3Uf24XIA==}
+
+  '@generaltranslation/format@0.1.13':
+    resolution: {integrity: sha512-cJpBykxrtdT88Jp1h8EW1w8htKF3eb31VOnu9YCxhH60374DJ/1qxA3YYHcno6aAnUsSZKaGI6b6XJr+8pCEDA==}
+
   '@generaltranslation/format@0.1.9':
     resolution: {integrity: sha512-GwXbdajc7pIBsnrxVXE4PqjBHRwgKef4GyauH7CLaXSormRLU8G58ahqfwmQRL6ie1xt5KMMb6UAekdj1i9Sxg==}
 
@@ -737,6 +743,11 @@ packages:
 
   '@generaltranslation/react-core@11.4.20':
     resolution: {integrity: sha512-WpqZalRGwixGmQ+RG+QvPms96VOZMB0kXGnTvEIlenWpB8Ap4sFPQnOAwzAQQvhDKI7nr/DJZ6a2p33FC2dO+Q==}
+    peerDependencies:
+      react: '>=18.0.0'
+
+  '@generaltranslation/react-core@11.4.26':
+    resolution: {integrity: sha512-Abf903gS9OXFoN1AknhGlfliU8LcF5ttjUH0Td8kXogHhsDZJKiSDiriH4zXHTMMXEywyXuiWzhjU+Mkki7yhA==}
     peerDependencies:
       react: '>=18.0.0'
 
@@ -2233,6 +2244,9 @@ packages:
   generaltranslation@9.5.11:
     resolution: {integrity: sha512-wBW4jIz/E/qjlwAqB9vIupZ+86RmvUE0h2atQfw78Kwmfs86dCRa3pb0CHaM5d8eh3BFi6Y4uXNoVbYtRvEPQg==}
 
+  generaltranslation@9.5.15:
+    resolution: {integrity: sha512-GsIPpDjZ9ny9hYB9BrK3PLzS9eh3KpQ5nyZ1dUlWJM/Rl75790SoJPJLn+GWocY4owYEbWLYdFBA4h3eLR31hg==}
+
   gensync@1.0.0-beta.2:
     resolution: {integrity: sha512-3hN7NaskYvMDLQY55gnW3NQ+mesEAepTqlg+VEbj7zzqEMBVNhzcGYYeqFo/TlYz6eQiFcp1HcsCZO+nGgS8zg==}
     engines: {node: '>=6.9.0'}
@@ -2247,8 +2261,17 @@ packages:
   gt-i18n@1.0.42:
     resolution: {integrity: sha512-G89MI+dpEJmxwyVaLIJU/aS7yKQA0+5quS+TnNzKCI58+m6JarRd1zkhAA0Q9UVvl9+Nn08mHX36GeuZUXKlLA==}
 
+  gt-i18n@1.0.47:
+    resolution: {integrity: sha512-OHfqAxFlwGBCocGR9cf5IyBtU1JLiGtbOpDK0w5Q/Y1kdNt+r/kz0tSt0IuXK5oJCZSu8lkQdm3gYr1eRy9zBg==}
+
   gt-react@11.4.20:
     resolution: {integrity: sha512-Lm8/ArhCAmGWV0PqBRFyOM7FB33m8UZ8dL/FRNr/gdNJH+wiAecSBRSGLw7u1mWcQRWrUT7SAHUgYRSmhVZ6Tw==}
+    peerDependencies:
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
+
+  gt-react@11.4.26:
+    resolution: {integrity: sha512-5uYvujG0p/3mBb2K+czdeQ+wr7UuxUodkOZwR3q5LRxxRpL8hfbniutgIjTRQoVRil9/6PhcEHKWLw5G9epXZw==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -3722,6 +3745,12 @@ snapshots:
 
   '@generaltranslation/api@0.6.0': {}
 
+  '@generaltranslation/api@0.6.1': {}
+
+  '@generaltranslation/format@0.1.13':
+    dependencies:
+      '@generaltranslation/icu': 0.1.2
+
   '@generaltranslation/format@0.1.9':
     dependencies:
       '@generaltranslation/icu': 0.1.2
@@ -3738,6 +3767,13 @@ snapshots:
       '@generaltranslation/format': 0.1.9
       generaltranslation: 9.5.11
       gt-i18n: 1.0.42
+      react: 19.3.1
+
+  '@generaltranslation/react-core@11.4.26(react@19.3.1)':
+    dependencies:
+      '@generaltranslation/format': 0.1.13
+      generaltranslation: 9.5.15
+      gt-i18n: 1.0.47
       react: 19.3.1
 
   '@generaltranslation/supported-locales@2.1.47':
@@ -4980,6 +5016,13 @@ snapshots:
       '@generaltranslation/icu': 0.1.2
       '@noble/hashes': 2.4.0
 
+  generaltranslation@9.5.15:
+    dependencies:
+      '@generaltranslation/api': 0.6.1
+      '@generaltranslation/format': 0.1.13
+      '@generaltranslation/icu': 0.1.2
+      '@noble/hashes': 2.4.0
+
   gensync@1.0.0-beta.2: {}
 
   glob-parent@5.1.2:
@@ -4993,11 +5036,24 @@ snapshots:
       '@generaltranslation/format': 0.1.9
       generaltranslation: 9.5.11
 
+  gt-i18n@1.0.47:
+    dependencies:
+      '@generaltranslation/format': 0.1.13
+      generaltranslation: 9.5.15
+
   gt-react@11.4.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@generaltranslation/react-core': 11.4.20(react@19.3.1)
       generaltranslation: 9.5.11
       gt-i18n: 1.0.42
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  gt-react@11.4.26(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      '@generaltranslation/react-core': 11.4.26(react@19.3.1)
+      generaltranslation: 9.5.15
+      gt-i18n: 1.0.47
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
