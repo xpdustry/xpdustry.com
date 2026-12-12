@@ -3,6 +3,7 @@ import { redact } from "@tanstack/redact/vite";
 import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { blogImagesPlugin } from "./scripts/blog-images.ts";
 import { inlineScriptsPlugin } from "./scripts/inline-scripts.ts";
 import { blogMarkdownPlugin } from "./src/blog/content/markdown.ts";
 
@@ -19,6 +20,7 @@ export default defineConfig({
     "import.meta.env.BUILD_YEAR": JSON.stringify(new Date().getUTCFullYear())
   },
   plugins: [
+    blogImagesPlugin(),
     blogMarkdownPlugin(),
     inlineScriptsPlugin(),
     vanillaExtractPlugin(),

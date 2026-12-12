@@ -207,17 +207,23 @@ export default function enter(faceFrom: string, riseFrom: string): void {
       pseudoElement
     });
     entering.add(animation);
+    animation.onfinish = animation.oncancel = () => entering.delete(animation);
     return animation;
   };
 
-  const enterWhenPainted = (element: HTMLElement, kindName: string, startMs?: number) => {
+  const enterWhenPainted = (
+    element: HTMLElement,
+    kindName: string,
+    startMs?: number,
+    onItsTurn = false
+  ) => {
     const kind = KINDS[kindName];
     if (!kind) return;
-    const card = element.closest(".reveal");
-    const onItsTurn = !still && startMs !== undefined && inView(card ?? element);
     if (!onItsTurn && !kind.heldUntilPainted) return;
     if (kind.heldUntilPainted) hold(element);
-    const { atMs, trailMs } = onItsTurn ? turn(card, kindName, kind.earliestMs) : NO_TURN;
+    const { atMs, trailMs } = onItsTurn
+      ? turn(element.closest(".reveal"), kindName, kind.earliestMs)
+      : NO_TURN;
     kind.layers.forEach(({ pseudoElement, texture }, layer) => {
       const waited = onItsTurn ? animate(element, kind, pseudoElement) : undefined;
       if (waited) {
@@ -230,8 +236,11 @@ export default function enter(faceFrom: string, riseFrom: string): void {
           if (waited ? !waiting.delete(waited) : !held.has(element)) return;
           show(element);
           settle();
-          const entersInView = painted && !still && startMs !== undefined && inView(element);
-          const animation = waited ?? (entersInView ? animate(element, kind) : undefined);
+          const animation =
+            waited ??
+            (painted && !still && startMs !== undefined && inView(element)
+              ? animate(element, kind)
+              : undefined);
           if (!animation) return;
           if (still || (kind.restsUnpainted && !painted)) return animation.finish();
           const effect = animation.effect as KeyframeEffect;
@@ -267,9 +276,21 @@ export default function enter(faceFrom: string, riseFrom: string): void {
     if (!("enter" in root.dataset)) return;
     const startMs = performance.now();
     try {
-      for (const element of document.querySelectorAll<HTMLElement>("[data-texture]")) {
-        enterWhenPainted(element, element.dataset.texture!, startMs);
+      // Measure before starting any animations. A visible tray can contain many offscreen sprites.
+      const textures = document.querySelectorAll<HTMLElement>("[data-texture]");
+      const visible = new Set(
+        still
+          ? []
+          : [...textures].filter((element) => {
+              const card = element.closest(".reveal");
+              return (!card || inView(card)) && inView(element);
+            })
+      );
+      for (const element of textures) {
+        enterWhenPainted(element, element.dataset.texture!, startMs, visible.has(element));
       }
+      cardOrder.clear();
+      blobsTaken.clear();
     } catch {
       release();
     }

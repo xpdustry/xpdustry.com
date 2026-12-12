@@ -103,6 +103,19 @@ function browser({
 const settled = () => new Promise((done) => setTimeout(done));
 
 describe("inline texture entrance", () => {
+  test("a visible tray only animates the sprites on screen and measures before animating", async () => {
+    const tray = card();
+    const shown = texture("grow", 20, tray);
+    const below = texture("grow", 1200, tray);
+    const measure = vi.spyOn(shown.element, "getBoundingClientRect");
+    runInNewContext(ENTER, browser({ textures: [shown, below] }).context);
+    await settled();
+    expect(shown.layer().plays).toBe(1);
+    expect(below.element.animate).not.toHaveBeenCalled();
+    expect(measure).toHaveBeenCalledOnce();
+    expect(measure).toHaveBeenCalledBefore(shown.element.animate);
+  });
+
   test("waits for each texture's own image: a sprite's by its key, the frame's by name, each backdrop layer its own", async () => {
     const blob = texture("grow");
     Object.assign(blob.element.dataset, { paint: "blob_a" });

@@ -130,6 +130,21 @@ describe("inline painter", () => {
     expect(rules).toEqual([]);
   });
 
+  test("releases an idle worker and only paints new sprites on the next page", async () => {
+    const page = browser({ sprites: [new HTMLElement("blob_a_0")] });
+    runInNewContext(PAINTER, page.context);
+    for (const name of PAINT_NAMES) page.answer(name, name);
+    expect(page.hired[0]!.terminate).not.toHaveBeenCalled();
+    page.answer("blob_a_0", "a.png");
+    expect(page.hired[0]!.terminate).toHaveBeenCalledOnce();
+    expect(await page.context.paints!("blob_a_0")).toBe("blob:a.png");
+    expect(page.hired).toHaveLength(1);
+    page.add(new HTMLElement("blob_b_0"));
+    expect(page.hired[1]!.posted).toEqual([{ key: "blob_b_0", priority: 1 }]);
+    page.answer("blob_b_0", "b.png");
+    expect(page.hired[1]!.terminate).toHaveBeenCalledOnce();
+  });
+
   test("replaces a failing worker, asks the next for what is still waited on, and gives up after the third", async () => {
     const page = browser({ sprites: [new HTMLElement("blob_a_0")] });
     runInNewContext(PAINTER, page.context);

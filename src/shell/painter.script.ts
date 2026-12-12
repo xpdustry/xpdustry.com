@@ -30,10 +30,20 @@ export default function painter(
     }
     unpainted.get(data.key)?.done(image);
     unpainted.delete(data.key);
+    // The page owns the blob URLs. Release the worker's canvases and tile buffers between batches.
+    if (!unpainted.size) {
+      port?.terminate();
+      port = undefined;
+    }
   };
 
   const hireWorker = (triesLeft: number) => {
-    const hired = new Worker(document.documentElement.dataset.painter!, { type: "module" });
+    let hired: Worker;
+    try {
+      hired = new Worker(document.documentElement.dataset.painter!, { type: "module" });
+    } catch {
+      return giveUp();
+    }
     hired.onmessage = show;
     hired.onerror = () => {
       hired.terminate();
@@ -56,7 +66,8 @@ export default function painter(
       image = new Promise((done) => {
         if (gaveUp) return done(undefined);
         unpainted.set(key, { priority: keyPriority, done });
-        port?.postMessage({ key, priority: keyPriority });
+        if (unpainted.size === 1) hireWorker(WORKER_TRIES);
+        else port?.postMessage({ key, priority: keyPriority });
       });
       painted.set(key, image);
     }
@@ -67,7 +78,6 @@ export default function painter(
   try {
     sheet = new CSSStyleSheet();
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-    hireWorker(WORKER_TRIES);
   } catch {
     return giveUp();
   }

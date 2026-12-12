@@ -5,13 +5,15 @@ export default function drift(
   far: number,
   near: number
 ) {
-  if (CSS.supports("animation-timeline: scroll()")) return;
+  // A scroll timeline on the fixed layers keeps Firefox rendering even at rest.
   const motion = matchMedia(query);
   let frame = 0;
   const update = () => {
     frame = 0;
-    element.style.setProperty("--far", `${-((scrollY / far) % tile)}px`);
-    element.style.setProperty("--near", `${-((scrollY / near) % tile)}px`);
+    // Safari can report negative offsets during overscroll at the top.
+    const y = Math.max(0, scrollY);
+    element.style.setProperty("--far", `${-((y / far) % tile)}px`);
+    element.style.setProperty("--near", `${-((y / near) % tile)}px`);
   };
   const scroll = () => {
     frame ||= requestAnimationFrame(update);

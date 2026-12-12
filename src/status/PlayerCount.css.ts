@@ -12,7 +12,8 @@ const spin = keyframes({
 });
 
 export const spinner = style({
+  // The initial snapshot can stay pending for the entire visit.
   "@media": {
-    [media.motion]: { animation: `${spin} 1s linear infinite` }
+    [media.motion]: { animation: `${spin} 1s linear 3` }
   }
 });

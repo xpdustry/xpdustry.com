@@ -1,17 +1,11 @@
-import { keyframes, style } from "@vanilla-extract/css";
+import { style } from "@vanilla-extract/css";
 import { paint } from "#app/textures/catalogue";
 import { BACKDROP, CROWN } from "#app/textures/page";
-import { media } from "#app/ui/styles/media";
 import { vars } from "#app/ui/styles/theme.css";
 
 export const TILE = BACKDROP.far.repeat;
 export const FAR = 6;
 export const NEAR = 3;
-const LOOPS = 40;
-
-const drift = keyframes({
-  to: { transform: `translateY(-${TILE}px)` }
-});
 
 // `overflow` cannot clip the fixed backdrop, whose containing block is the viewport: `clip-path` can.
 export const clipToPage = style({
@@ -48,28 +42,6 @@ export const background = style({
     },
     "&[data-drift]::after": {
       transform: "translateY(var(--near, 0))"
-    }
-  },
-  "@media": {
-    [media.motion]: {
-      "@supports": {
-        "(animation-timeline: scroll())": {
-          selectors: {
-            "&::before, &::after": {
-              bottom: -TILE,
-              animation: `${drift} linear ${LOOPS} both`,
-              animationDuration: "auto",
-              animationTimeline: "scroll(root)"
-            },
-            "&::before": {
-              animationRange: `0 ${TILE * FAR * LOOPS}px`
-            },
-            "&::after": {
-              animationRange: `0 ${TILE * NEAR * LOOPS}px`
-            }
-          }
-        }
-      }
     }
   }
 });
