@@ -1,9 +1,37 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { brotliDecompressSync, gunzipSync } from "node:zlib";
+import sharp from "sharp";
 import { expect, test } from "vitest";
-import { get, html } from "#tests/support/served.ts";
+import { documentOf, get, html } from "#tests/support/served.ts";
 
 const assets = new URL("../../dist/client/assets/", import.meta.url);
+
+test("blog cards and articles offer smaller screenshots with the original as fallback", async () => {
+  const original = "/blog/nohorny-site-hero-dark.webp";
+  const pages = ["/", "/blog", "/blog/nohorny-4-beta-11"];
+  const candidates = new Set<string>();
+  for (const page of pages) {
+    const doc = await documentOf(page);
+    const images = doc.querySelectorAll<HTMLImageElement>("main img[srcset]");
+    expect([...images].some((image) => image.getAttribute("src") === original)).toBe(true);
+    for (const image of images) {
+      expect(image.sizes).toBeTruthy();
+      const sources = image.srcset.split(", ");
+      expect(sources.length).toBeGreaterThan(1);
+      expect(sources.at(-1)?.split(" ")[0]).toBe(image.getAttribute("src"));
+      for (const source of sources) candidates.add(source);
+    }
+  }
+  for (const candidate of candidates) {
+    const [url, width] = candidate.split(" ");
+    const response = await get(url!);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("image/webp");
+    const metadata = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
+    expect(metadata.format).toBe("webp");
+    expect(`${metadata.width}w`).toBe(width);
+  }
+});
 
 test("the logo has an address that does not change", async () => {
   const response = await get("/logo.svg");

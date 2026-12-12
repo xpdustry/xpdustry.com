@@ -35,11 +35,17 @@ export default defineConfig({
         "accessibility.test.ts",
         "entrance.test.ts",
         "fit.test.ts",
+        "idle.test.ts",
         "navigation.test.ts",
         "spread.test.ts",
         "team.test.ts",
         "tray-outline.test.ts"
       ]
+    },
+    {
+      name: "webkit",
+      use: devices["Desktop Safari"],
+      testMatch: ["idle.test.ts", "navigation.test.ts"]
     }
   ]
 });

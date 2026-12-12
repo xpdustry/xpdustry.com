@@ -3,7 +3,8 @@ import {
   Scripts,
   createRootRoute,
   rootRouteId,
-  useMatch
+  useMatch,
+  useRouter
 } from "@tanstack/react-router";
 import { getLocale, getTranslationsSnapshot, GTProvider, T } from "gt-tanstack-start";
 import { useEffect, type ReactNode } from "react";
@@ -21,7 +22,6 @@ import { getLiveData } from "#app/status/live.functions";
 import { CROWN } from "#app/textures/page";
 import { preloadFonts } from "#app/ui/styles/fontPreloads";
 import { media } from "#app/ui/styles/media";
-import { useTransitionCues } from "#app/ui/viewTransition";
 import "@fontsource/momo-trust-display/400.css";
 import "@fontsource-variable/momo-trust-sans/wght.css";
 import "@fontsource/dm-mono/400.css";
@@ -60,10 +60,15 @@ const CROSSFADE_LOADS = `@media ${media.motion}{@view-transition{navigation:auto
 const ARTICLE_FONTS = { display: "high", text: "high", mono: "low" } as const;
 const PAGE_FONTS = { display: "high", mono: "low", text: "low" } as const;
 
-function useSmoothScrollOnceHydrated() {
+function useNavigationMotion() {
+  const router = useRouter();
   useEffect(() => {
     document.documentElement.dataset.hydrated = "";
-  }, []);
+    // On a fast load hydration can finish before the first paint.
+    return router.subscribe("onBeforeNavigate", ({ pathChanged }) => {
+      if (pathChanged) document.documentElement.dataset.navigated = "";
+    });
+  }, [router]);
 }
 
 function SkipLink() {
@@ -75,8 +80,7 @@ function SkipLink() {
 }
 
 function Document({ children }: { children: ReactNode }) {
-  useSmoothScrollOnceHydrated();
-  useTransitionCues();
+  useNavigationMotion();
   const { locale, translations, players } = shellData(
     useMatch({ from: rootRouteId, select: (match) => match.loaderData })
   );

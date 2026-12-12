@@ -17,6 +17,16 @@ globalStyle(":root[data-hydrated]", {
   }
 });
 
+// A newly mounted route fades in without snapshotting the old page or replaying the first load.
+globalStyle(":root[data-navigated] main", {
+  "@media": {
+    [media.motion]: {
+      transition: `opacity 180ms ${vars.easeOut}`,
+      "@starting-style": { opacity: 0.35 }
+    }
+  }
+});
+
 globalStyle("*, *::before, *::after", {
   boxSizing: "border-box"
 });

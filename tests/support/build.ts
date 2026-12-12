@@ -53,7 +53,13 @@ export function ensureBuild(): void {
   const source = sourceFingerprint();
   if (builtFingerprint() === source) return;
   try {
-    execFileSync("pnpm", ["build"], { cwd: REPOSITORY, encoding: "utf8", stdio: "pipe" });
+    execFileSync("pnpm", ["build"], {
+      cwd: REPOSITORY,
+      encoding: "utf8",
+      stdio: "pipe",
+      // Vitest sets NODE_ENV=test. Keep development JSX out of the shared production build.
+      env: { ...process.env, NODE_ENV: "production" }
+    });
   } catch (error) {
     const { stdout = "", stderr = "" } = error as { stdout?: string; stderr?: string };
     throw new BuildFailed(`pnpm build failed:\n${stdout.slice(-2000)}${stderr.slice(-2000)}`);

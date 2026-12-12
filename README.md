@@ -12,7 +12,7 @@ pnpm install
 pnpm dev        # the site at http://localhost:3000
 pnpm build      # the production build, in dist/
 pnpm check      # format, lint, types, unit tests and tests of the built site
-pnpm test:e2e   # the browser tests; first run `pnpm exec playwright install chromium firefox`
+pnpm test:e2e   # the browser tests; first run `pnpm exec playwright install chromium firefox webkit`
 ```
 
 CI runs `pnpm check` and `pnpm test:e2e` on every push.

@@ -44,12 +44,16 @@ const playPill = (page: Page) =>
  * The hub online with `players` on it, as the next poll would bring it: the page fetches its live
  * data again and gets the hub's status replaced.
  */
-export async function showPlayers(page: Page, players: number) {
+export async function respondWithPlayers(page: Page, players: number) {
   await page.route("**/_serverFn/**", async (route) => {
     const response = await route.fetch();
     const answer = withHubOnline(JSON.parse(await response.text()) as Serialised, players);
     await route.fulfill({ response, body: JSON.stringify(answer) });
   });
+}
+
+export async function showPlayers(page: Page, players: number) {
+  await respondWithPlayers(page, players);
   await hydrated(page);
   await page.evaluate(() => window.__TSR_ROUTER__!.invalidate());
   const digitsWithAnySeparator = new RegExp(

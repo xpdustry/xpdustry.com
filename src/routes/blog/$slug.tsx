@@ -17,6 +17,8 @@ import * as styles from "#app/blog/PostPage.css";
 import * as card from "#app/ui/Card.css";
 
 export const Route = createFileRoute("/blog/$slug")({
+  // A new article gets its own entrance and starts with its author's profile closed.
+  remountDeps: ({ params }) => params.slug,
   loader: async ({ params }) => {
     const post = postsBySlug.get(params.slug);
     if (!post) throw notFound();
@@ -79,13 +81,7 @@ function PostPage() {
         >
           <div className={styles.more}>
             {nearby.map((other) => (
-              <PostTile
-                key={other.slug}
-                post={other}
-                variant="small"
-                morphs={false}
-                className={styles.tile}
-              />
+              <PostTile key={other.slug} post={other} variant="small" className={styles.tile} />
             ))}
           </div>
         </Tray>

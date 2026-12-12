@@ -6,13 +6,12 @@ import { Patches } from "#app/textures/Patches";
 import { seeded } from "#app/textures/texture";
 import { authors } from "./content/authors";
 import type { Post } from "./content/registry";
-import { morphsWithItsPost } from "./morph";
+import { imageSources } from "./imageSources";
 import { TopicChip } from "./TopicChip";
 import { topic } from "./topics";
 import { themed } from "./topicTheme";
 import * as card from "#app/ui/Card.css";
 import * as styles from "./LeadPost.css";
-import * as morph from "./morph.css";
 import * as themedStyles from "./topicTheme.css";
 
 export function LeadPost({ post, className }: { post: Post; className?: string }) {
@@ -23,8 +22,8 @@ export function LeadPost({ post, className }: { post: Post; className?: string }
     <Link
       to="/blog/$slug"
       params={{ slug: post.slug }}
-      className={`${card.card} ${morph.card.className} ${styles.lead} ${className ?? ""}`}
-      style={{ ...themed(theme), ...morphsWithItsPost(post.slug) }}
+      className={`${card.card} ${styles.lead} ${className ?? ""}`}
+      style={themed(theme)}
     >
       <Patches patches={seeded(theme.patches, post.slug)} />
       <span className={styles.text}>
@@ -32,10 +31,10 @@ export function LeadPost({ post, className }: { post: Post; className?: string }
           <span className={`${themedStyles.pill} ${themedStyles.solid}`}>
             <T>Latest</T>
           </span>
-          <TopicChip name={theme.name} tone="cover" className={morph.topic.className} />
+          <TopicChip name={theme.name} tone="cover" />
         </span>
-        <h2 className={morph.title.className}>{title}</h2>
-        <p className={morph.description.className}>{description}</p>
+        <h2>{title}</h2>
+        <p>{description}</p>
         <span className={styles.byline}>
           <img className={themedStyles.avatar} src={authors[author].avatar} alt="" />
           {author}, <time dateTime={publishedAt}>{formatDate(publishedAt, locale)}</time>
@@ -43,10 +42,10 @@ export function LeadPost({ post, className }: { post: Post; className?: string }
       </span>
       {hero ? (
         <span className={styles.shot}>
-          <img src={hero} alt="" />
+          <img {...imageSources(hero, "(max-width: 1100px) max(90vw, 420px), 640px")} alt="" />
         </span>
       ) : (
-        <img className={`${styles.logo} ${morph.art.className}`} src={theme.icon ?? logo} alt="" />
+        <img className={styles.logo} src={theme.icon ?? logo} alt="" />
       )}
     </Link>
   );

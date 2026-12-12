@@ -1,5 +1,5 @@
 export default function reveal(): void {
-  const revealing: Animation[] = [];
+  const revealing = new Set<Animation>();
   let arrivedInATransition = false;
   const rest = () => {
     for (const animation of revealing) animation.finish();
@@ -14,17 +14,19 @@ export default function reveal(): void {
     try {
       const less = matchMedia("(prefers-reduced-motion: reduce)");
       if (less.matches || arrivedInATransition) return;
-      let order = 0;
-      for (const block of document.querySelectorAll<HTMLElement>(".reveal")) {
-        const rect = block.getBoundingClientRect();
-        if (rect.bottom <= 0 || rect.top >= innerHeight) continue;
+      const visible = [...document.querySelectorAll<HTMLElement>(".reveal")].filter((block) => {
+        const { top, bottom } = block.getBoundingClientRect();
+        return bottom > 0 && top < innerHeight;
+      });
+      for (const [order, block] of visible.entries()) {
         const animation = block.animate([{ translate: "0 12px" }, { translate: "0 0" }], {
           duration: 350,
-          delay: Math.min(order++ * 40, 120),
+          delay: Math.min(order * 40, 120),
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           fill: "backwards"
         });
-        revealing.push(animation);
+        revealing.add(animation);
+        animation.onfinish = animation.oncancel = () => revealing.delete(animation);
       }
       less.addEventListener("change", rest, { once: true });
     } catch {}

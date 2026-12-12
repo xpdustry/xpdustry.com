@@ -3,6 +3,7 @@ import { Markdown, type MarkdownComponents } from "@tanstack/markdown/react";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { outbound } from "#app/ui/outbound";
 import { POST_ELEMENTS } from "./content/elements";
+import { imageSources } from "./imageSources";
 import * as styles from "./PostBody.css";
 
 interface CalloutProps {
@@ -34,7 +35,14 @@ function Callout({ kind, title, children }: CalloutProps) {
 function PostImage({ src, alt, width, height, caption }: MediaProps & { alt: string }) {
   return (
     <figure>
-      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      <img
+        {...imageSources(src, "(max-width: 1100px) 90vw, 720px")}
+        alt={alt}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+      />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );

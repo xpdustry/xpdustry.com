@@ -26,18 +26,20 @@ export default function scrollbar(
 
   const measure = () => {
     const viewport = root.clientHeight;
-    const range = root.scrollHeight - viewport;
+    const height = root.scrollHeight;
+    const range = height - viewport;
     const room = viewport - 2 * insetPx;
     const shortestThatTravels = Math.min(minLengthPx, room / 2);
-    const length = Math.max(shortestThatTravels, (room * viewport) / root.scrollHeight);
+    const length = Math.max(shortestThatTravels, (room * viewport) / height);
     return { range, length, travel: room - length };
   };
   const update = () => {
     frame = 0;
     const { range, length, travel } = measure();
+    const offset = range > 0 ? (root.scrollTop / range) * travel : 0;
     track.toggleAttribute("data-off", range <= 0);
     thumb.style.height = `${length}px`;
-    thumb.style.transform = `translateY(${range > 0 ? (root.scrollTop / range) * travel : 0}px)`;
+    thumb.style.transform = `translateY(${offset}px)`;
   };
   const schedule = () => {
     frame ||= requestAnimationFrame(update);
@@ -53,7 +55,7 @@ export default function scrollbar(
   addEventListener(
     "scroll",
     () => {
-      track.dataset.active = "";
+      track.toggleAttribute("data-active", true);
       fadeOnceIdle();
       schedule();
     },

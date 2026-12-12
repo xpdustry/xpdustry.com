@@ -9,7 +9,6 @@ type Selectors = NonNullable<StyleRule["selectors"]>;
 const GAP_UNDER_BUTTON = "10px";
 
 export const popoverBox: StyleRule = {
-  positionTryFallbacks: "flip-inline",
   inset: "auto",
   width: "auto",
   height: "auto",
@@ -27,6 +26,8 @@ export const popoverShut: StyleRule = {
 
 const popoverShown: StyleRule = {
   ...shownPopover,
+  // Trying alternate positions on a hidden, anchored panel keeps Firefox laying it out.
+  positionTryFallbacks: "flip-inline",
   translate: "0",
   scale: "1"
 };
