@@ -4,7 +4,6 @@ declare global {
   interface Window {
     fades: number;
     captures: number;
-    holdFade?: boolean;
     arrival?: { inATransition: boolean; stillMoving: number };
   }
 }
@@ -20,7 +19,6 @@ function recordNavigation() {
     )
       return;
     window.fades++;
-    if (window.holdFade) for (const fade of event.target.getAnimations()) fade.pause();
   });
   const start = Object.getOwnPropertyDescriptor(Document.prototype, "startViewTransition");
   if (start) {
@@ -65,8 +63,27 @@ const visit = async (page: Page, path: string) => {
 
 const fades = (page: Page) => page.evaluate(() => window.fades);
 const captures = (page: Page) => page.evaluate(() => window.captures);
+
+// A busy frame can outlast the fade. Pause it when the new main mounts, before transitionrun.
+const holdNextFade = (page: Page) =>
+  page.locator("main").evaluate((previous) => {
+    const observer = new MutationObserver(() => {
+      const main = document.querySelector("main");
+      if (!main || main === previous) return;
+      observer.disconnect();
+      for (const animation of main.getAnimations()) {
+        if (animation instanceof CSSTransition && animation.transitionProperty === "opacity") {
+          animation.pause();
+        }
+      }
+    });
+    observer.observe(previous.parentElement!, { childList: true });
+  });
+
 const mainAnimations = (page: Page) =>
-  page.locator("main").evaluate((main) => main.getAnimations().length);
+  page
+    .locator("main")
+    .evaluate((main) => main.getAnimations().map((animation) => animation.playState));
 
 test.describe("for a visitor who allows motion", () => {
   test.use({ reducedMotion: "no-preference" });
@@ -129,12 +146,10 @@ test.describe("for a visitor who allows motion", () => {
 
   test("the header stays usable while the new content fades in", async ({ page }) => {
     await visit(page, "/");
-    await page.evaluate(() => {
-      window.holdFade = true;
-    });
+    await holdNextFade(page);
     const nav = page.getByRole("navigation", { name: "Main" });
     await nav.getByRole("link", { name: "Blog" }).click();
-    await expect.poll(() => fades(page)).toBe(1);
+    await expect.poll(() => mainAnimations(page)).toEqual(["paused"]);
     await expect(page.getByRole("banner").getByRole("button", { name: /Copy IP/ })).toBeVisible();
     await nav.getByRole("link", { name: "Home" }).click();
     await expect(page).toHaveURL(/\/$/);
@@ -144,16 +159,14 @@ test.describe("for a visitor who allows motion", () => {
 
   test("asking for less motion mid-fade stops it at once", async ({ page }) => {
     await visit(page, "/blog");
-    await page.evaluate(() => {
-      window.holdFade = true;
-    });
+    await holdNextFade(page);
     await page
       .getByRole("main")
       .getByRole("link", { name: /Beta 7/ })
       .click();
-    await expect.poll(() => mainAnimations(page)).toBe(1);
+    await expect.poll(() => mainAnimations(page)).toEqual(["paused"]);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect.poll(() => mainAnimations(page)).toBe(0);
+    await expect.poll(() => mainAnimations(page)).toEqual([]);
     await expect(page.locator("main")).toHaveCSS("opacity", "1");
   });
 
