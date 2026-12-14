@@ -36,10 +36,20 @@ function texture(kind: string, top = 20, inCard: Card | null = null) {
           get playState() {
             return playState;
           },
-          pause: () => void (playState = "paused"),
-          play: () => void (layer.plays++, (playState = "running")),
-          finish: () => void (layer.finishes++, (playState = "finished")),
-          cancel: () => void layer.cancels++,
+          pause: () => {
+            playState = "paused";
+          },
+          play: () => {
+            layer.plays++;
+            playState = "running";
+          },
+          finish: () => {
+            layer.finishes++;
+            playState = "finished";
+          },
+          cancel: () => {
+            layer.cancels++;
+          },
           effect: {
             updateTiming: (timing: OptionalEffectTiming) => layer.timings.push(timing),
             setKeyframes: (frames: Keyframe[]) => (layer.keyframes = frames)

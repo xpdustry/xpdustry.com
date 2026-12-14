@@ -10,7 +10,7 @@ const DEFAULT_AVATAR = /^\/embed\/avatars\/[0-5]\.png$/;
 const UPLOADED =
   /^\/(?:avatars\/\d+|banners\/\d+|guilds\/\d+\/users\/\d+\/avatars)\/\w+\.(?<format>webp|png)$/;
 
-export interface CdnPicture {
+interface CdnPicture {
   body: Uint8Array;
   type: string;
 }

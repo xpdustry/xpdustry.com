@@ -9,7 +9,7 @@ export interface Box {
   height: number;
 }
 
-export interface Shot {
+interface Shot {
   box: Box;
   at: (x: number, y: number) => Rgb;
 }

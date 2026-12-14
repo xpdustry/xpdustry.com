@@ -24,7 +24,7 @@ export interface CardPost {
 
 export type CardTheme = Pick<ProjectTheme, "ground" | "muted" | "accent" | "chip">;
 
-export interface HomeStats {
+interface HomeStats {
   projects: number;
   servers: number;
   stars?: number;

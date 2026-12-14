@@ -23,7 +23,7 @@ const KnownSchema = v.strictObject({
   hidden: v.optional(v.literal(true))
 });
 
-export type Known = v.InferOutput<typeof KnownSchema>;
+type Known = v.InferOutput<typeof KnownSchema>;
 
 export const known: Record<DiscordUserId, Known> = v.parse(v.record(v.string(), KnownSchema), data);
 

@@ -6,7 +6,7 @@ import { BROWSERS_WITH_OPEN_CLIPBOARD } from "#tests/support/browsers.ts";
 import { httpGet } from "#tests/support/http.ts";
 import { HOME, fail, healthyInstance } from "./instance.ts";
 
-export type Engine = keyof typeof BROWSERS_WITH_OPEN_CLIPBOARD;
+type Engine = keyof typeof BROWSERS_WITH_OPEN_CLIPBOARD;
 
 export function engine(name: string): Engine {
   if (name in BROWSERS_WITH_OPEN_CLIPBOARD) return name as Engine;

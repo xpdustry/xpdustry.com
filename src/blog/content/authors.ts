@@ -1,8 +1,8 @@
 import { known, tagsOf, teammate, type Teammate } from "../../brand/team.ts";
 
-export type AuthorName = string;
+type AuthorName = string;
 
-export type Author = Teammate & Required<Pick<Teammate, "avatar" | "github">>;
+type Author = Teammate & Required<Pick<Teammate, "avatar" | "github">>;
 
 const signing = Object.entries(known).flatMap(([id, person]) => {
   const { name, avatar, github } = person;

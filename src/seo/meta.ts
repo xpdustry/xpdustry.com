@@ -4,7 +4,7 @@ import { withLocale } from "#app/i18n/localePath";
 import { DEFAULT_LOCALE, LOCALES, localeInfo } from "#app/i18n/locales";
 import type { JsonLd } from "./structuredData";
 
-export interface PageImage {
+interface PageImage {
   url: string;
   alt: string;
 }
@@ -28,7 +28,7 @@ export function postCard(slug: string, title: string): PageImage {
 const unableToCloseItsScriptTag = (jsonLd: JsonLd) =>
   JSON.stringify(jsonLd).replaceAll("<", "\\u003c");
 
-export interface PageSeo {
+interface PageSeo {
   title: string;
   withoutSiteName?: boolean;
   description: string;
