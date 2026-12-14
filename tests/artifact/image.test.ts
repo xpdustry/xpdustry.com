@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { isBuiltin } from "node:module";
-import { init, parse } from "es-module-lexer";
+import { parse } from "es-module-lexer";
 import { expect, test } from "vitest";
 
 const root = new URL("../../", import.meta.url);
@@ -33,11 +33,10 @@ test("the production server imports only what the image installs: runtime depend
   const bundle = (await readdir(new URL("dist/server/", root), { recursive: true }))
     .filter((file) => file.endsWith(".js"))
     .map((file) => `dist/server/${file}`);
-  await init;
   const packages = new Set<string>();
   for (const source of [...bundle, ...(await serverFiles())]) {
     const [imports] = parse(await read(source), source);
-    for (const { n: specifier } of imports) {
+    for (const { specifier } of imports) {
       if (specifier && !specifier.startsWith(".") && !isBuiltin(specifier)) {
         packages.add(packageOf(specifier));
       }
