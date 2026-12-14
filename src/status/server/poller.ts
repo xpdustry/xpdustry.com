@@ -1,6 +1,6 @@
 const DEFAULT_TIMEOUT_MS = 10_000;
 
-export interface PollerOptions<T> {
+interface PollerOptions<T> {
   name: string;
   intervalMs: number;
   load: (signal: AbortSignal) => Promise<T>;

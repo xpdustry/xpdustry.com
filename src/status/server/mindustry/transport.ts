@@ -20,7 +20,7 @@ export interface NodeMindustryProbe extends MindustryStatusProbe {
   closeAll: () => void;
 }
 
-export interface NodeMindustryProbeOptions {
+interface NodeMindustryProbeOptions {
   resolveSrv?: (service: string) => Promise<readonly SrvRecord[]>;
   exchange?: EndpointExchange;
 }

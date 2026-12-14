@@ -4,7 +4,7 @@ import type { Px, SpreadPalette } from "./texture";
 import { FACE_INSET } from "#app/ui/Card.css";
 import * as styles from "./Spread.css";
 
-export type SpreadOrigin = readonly [x: Px, y: Px];
+type SpreadOrigin = readonly [x: Px, y: Px];
 
 export interface SpreadStart {
   origin: SpreadOrigin;

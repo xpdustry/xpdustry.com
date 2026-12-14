@@ -5,13 +5,13 @@ import { createServer } from "node:net";
 import { setTimeout as sleep } from "node:timers/promises";
 import { REPOSITORY } from "./build.ts";
 
-export interface ProductionServer {
+interface ProductionServer {
   origin: string;
   pid: number;
   stop: () => Promise<void>;
 }
 
-export interface ServerOptions {
+interface ServerOptions {
   pollLiveStatus?: boolean;
   logFile?: string;
   detached?: boolean;

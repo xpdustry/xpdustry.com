@@ -1,6 +1,6 @@
 export type Px = number;
-export type CardWidths = number;
-export type CardHeights = number;
+type CardWidths = number;
+type CardHeights = number;
 
 export type FieldBlob = readonly [x: CardWidths, y: CardHeights, radius: CardHeights];
 
