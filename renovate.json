@@ -1,6 +1,22 @@
 {
-  "extends": ["local>xpdustry/.github:renovate-shared"],
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", "docker:pinDigests"],
+  "labels": ["dependencies"],
+  "commitMessagePrefix": "chore(deps): ",
+  "schedule": ["* * 1 * *"],
+  "pinDigest": {
+    "schedule": ["* * * * *"]
+  },
   "packageRules": [
+    {
+      "description": "pnpm refuses to install a release younger than a day",
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "1 day"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "build systems"
+    },
     {
       "matchPackageNames": ["@tanstack/react-router", "@tanstack/react-start"],
       "groupName": "tanstack start",
