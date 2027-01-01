@@ -308,7 +308,7 @@ importers:
         version: 3.58.0
       gt:
         specifier: ^2.29.0
-        version: 2.29.0(@babel/core@7.29.19)
+        version: 2.29.2(@babel/core@7.29.19)
       jsdom:
         specifier: ^31.3.0
         version: 31.3.0(@noble/hashes@2.5.0)
@@ -2144,8 +2144,8 @@ packages:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
 
-  gt@2.29.0:
-    resolution: {integrity: sha512-B9WxdTNgiCIxMI1dd/ECbV5n5z3+/A8WC6N9swS/lca0XRMrTo1vIOfgMpJrQRSvxFhc+UaZiIdScEPD1wK3Mw==}
+  gt@2.29.2:
+    resolution: {integrity: sha512-x7Jop+kY4ai9ASdU7jBuvUis/zaYTG45TiJGcx5qx5mF2GL+5DmfSi7PwsUHNQun27/x2nRcuzwTBCTu6n0uzA==}
     hasBin: true
 
   hasown@2.0.4:
@@ -4738,7 +4738,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  gt@2.29.0(@babel/core@7.29.19):
+  gt@2.29.2(@babel/core@7.29.19):
     dependencies:
       '@babel/generator': 7.29.19
       '@babel/parser': 7.29.19
