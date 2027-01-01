@@ -211,7 +211,7 @@ importers:
         version: 11.4.26(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       gt-tanstack-start:
         specifier: ^11.4.26
-        version: 11.4.26(@tanstack/react-start@1.170.1(@types/react@19.3.3)(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 11.4.27(@tanstack/react-start@1.170.1(@types/react@19.3.3)(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       hast-util-from-html:
         specifier: ^2.1.0
         version: 2.1.0
@@ -697,6 +697,11 @@ packages:
 
   '@generaltranslation/react-core@11.4.26':
     resolution: {integrity: sha512-Abf903gS9OXFoN1AknhGlfliU8LcF5ttjUH0Td8kXogHhsDZJKiSDiriH4zXHTMMXEywyXuiWzhjU+Mkki7yhA==}
+    peerDependencies:
+      react: '>=18.0.0'
+
+  '@generaltranslation/react-core@11.4.27':
+    resolution: {integrity: sha512-N6+e4F9MsAopTRP7jTaMyjxmgx/MDskgpIwPLfo2txCDhO00OSs9ts7QZ1UKQpNtZN3w0yD7p5mURIeJZlHcoQ==}
     peerDependencies:
       react: '>=18.0.0'
 
@@ -2134,11 +2139,17 @@ packages:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
 
+  gt-react@11.4.27:
+    resolution: {integrity: sha512-TvSLjJX/9/l7WJ8KZG7BdK7G++kUl5v6qQex7MzKG214Kg/7v+KPbxfJv1FTmG1d/hhfldiuiWLeKXWUSN84jQ==}
+    peerDependencies:
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
+
   gt-remark@1.0.12:
     resolution: {integrity: sha512-mqW6BkvfLGHwtIIdsy3C0QW26HbZDJ7EdQz7c7pL8KZrLIBzbcu2rHVqWEoleeB5+TsqMQIFWRhsUt5UpbrDWw==}
 
-  gt-tanstack-start@11.4.26:
-    resolution: {integrity: sha512-OCTkfhhtsfbA0U2xIptRJnPXiROP6UilH49nxfdcd3xHlfBrZ0QBm2iaP5luoeyRyxd5K91VtSedPMZivZD1NA==}
+  gt-tanstack-start@11.4.27:
+    resolution: {integrity: sha512-BlG96a5PM344iebRzZuY/gzhV0RKEgm5Gt+dT8CJX70qILAffQofCvc+an0E/mxYktIisL7TgVjoVZrHcyBoUw==}
     peerDependencies:
       '@tanstack/react-start': '>=1.159.0'
       react: '>=16.8.0'
@@ -3528,6 +3539,13 @@ snapshots:
       gt-i18n: 1.0.47
       react: 19.3.1
 
+  '@generaltranslation/react-core@11.4.27(react@19.3.1)':
+    dependencies:
+      '@generaltranslation/format': 0.1.13
+      generaltranslation: 9.5.15
+      gt-i18n: 1.0.47
+      react: 19.3.1
+
   '@generaltranslation/supported-locales@2.1.51':
     dependencies:
       generaltranslation: 9.5.15
@@ -4714,6 +4732,14 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
+  gt-react@11.4.27(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      '@generaltranslation/react-core': 11.4.27(react@19.3.1)
+      generaltranslation: 9.5.15
+      gt-i18n: 1.0.47
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
   gt-remark@1.0.12:
     dependencies:
       mdast-util-find-and-replace: 3.0.5
@@ -4728,13 +4754,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  gt-tanstack-start@11.4.26(@tanstack/react-start@1.170.1(@types/react@19.3.3)(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  gt-tanstack-start@11.4.27(@tanstack/react-start@1.170.1(@types/react@19.3.3)(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      '@generaltranslation/react-core': 11.4.26(react@19.3.1)
+      '@generaltranslation/react-core': 11.4.27(react@19.3.1)
       '@tanstack/react-start': 1.170.1(@types/react@19.3.3)(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       generaltranslation: 9.5.15
       gt-i18n: 1.0.47
-      gt-react: 11.4.26(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      gt-react: 11.4.27(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
