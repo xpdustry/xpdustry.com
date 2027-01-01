@@ -192,8 +192,8 @@ importers:
         specifier: 2.23.2
         version: 2.23.2(react@19.3.1)
       '@tanstack/markdown':
-        specifier: 1.2.2
-        version: 1.2.2(react@19.3.1)
+        specifier: 1.2.5
+        version: 1.2.5(react@19.3.1)
       '@tanstack/react-router':
         specifier: ^1.171.0
         version: 1.171.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1389,8 +1389,8 @@ packages:
     resolution: {integrity: sha512-w1+YvwmTkwt5n8yUqEH3IWZ9DsmorCZW/EQ3KYHnqEgIkOZpH54NvW6/Epq3Dzb8H0ifIeYX8PExvrNLIH5FIA==}
     engines: {node: '>=20.19'}
 
-  '@tanstack/markdown@1.2.2':
-    resolution: {integrity: sha512-oiQSXYmGXbeY8Zjoq1CartLH8+dOtukH1K4KrA2/JGb5oPYI6Fn92I4Nnfm/JDIO3tUBoBkUVL/+zxJGY7msLg==}
+  '@tanstack/markdown@1.2.5':
+    resolution: {integrity: sha512-bxNRFEMIllUtlMBzoNNipmYuixwY8aYl6tHPQOIPpyHyX81Elsu+0yOcwwEPWk1O2NjIVXWgEu5NCLb339a2lg==}
     peerDependencies:
       octane: '>=0.1.12'
       react: '>=18'
@@ -3949,7 +3949,7 @@ snapshots:
 
   '@tanstack/history@1.162.5': {}
 
-  '@tanstack/markdown@1.2.2(react@19.3.1)':
+  '@tanstack/markdown@1.2.5(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 
